@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduTrack — Track. Learn. Achieve.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy:   #0D1B3E;
+      --gold:   #C8960C;
+      --teal:   #0A7075;
+      --white:  #FFFFFF;
+      --off:    #F6F7F9;
+      --gray:   #6B7280;
+      --dark:   #111827;
+      --border: #E5E7EB;
+      --green:  #059669;
+      --red:    #DC2626;
+      --purple: #6D28D9;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family:'DM Sans', sans-serif; background:#fff; color:var(--dark); overflow-x:hidden; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-thumb { background:var(--navy); border-radius:3px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:100;
+      background:rgba(13,27,62,0.95); backdrop-filter:blur(12px);
+      display:flex; align-items:center; justify-content:space-between;
+      padding:16px 60px; border-bottom:1px solid rgba(200,150,12,0.2);
+    }
+    .nav-logo { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:#fff; text-decoration:none; }
+    .nav-logo span { color:var(--gold); }
+    .nav-links { display:flex; gap:32px; list-style:none; }
+    .nav-links a { color:rgba(255,255,255,0.75); text-decoration:none; font-size:14px; font-weight:500; transition:color 0.2s; }
+    .nav-links a:hover { color:var(--gold); }
+    .nav-cta { background:var(--gold); color:var(--navy); padding:10px 24px; border-radius:8px; font-size:14px; font-weight:700; text-decoration:none; transition:opacity 0.2s; }
+    .nav-cta:hover { opacity:0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      padding: 120px 60px 80px;
+      position: relative; overflow: hidden;
+    }
+    /* Geometric background decoration */
+    .hero::before {
+      content:'';
+      position:absolute; top:-100px; right:-100px;
+      width:600px; height:600px;
+      border:1px solid rgba(200,150,12,0.1);
+      border-radius:50%;
+    }
+    .hero::after {
+      content:'';
+      position:absolute; bottom:-150px; right:100px;
+      width:400px; height:400px;
+      border:1px solid rgba(200,150,12,0.08);
+      border-radius:50%;
+    }
+    .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; max-width:1200px; margin:0 auto; width:100%; position:relative; z-index:2; }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(200,150,12,0.15); border:1px solid rgba(200,150,12,0.3); padding:6px 16px; border-radius:20px; margin-bottom:24px; }
+    .hero-badge-dot { width:6px; height:6px; background:var(--gold); border-radius:50%; animation:blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .hero-badge-text { font-size:12px; color:var(--gold); font-weight:500; letter-spacing:0.5px; }
+    .hero h1 { font-family:'Syne',sans-serif; font-size:58px; font-weight:800; color:#fff; line-height:1.08; margin-bottom:20px; }
+    .hero h1 span { color:var(--gold); }
+    .hero p { font-size:17px; color:rgba(255,255,255,0.65); line-height:1.7; margin-bottom:36px; max-width:480px; }
+    .hero-btns { display:flex; gap:14px; flex-wrap:wrap; }
+    .btn-primary-hero { background:var(--gold); color:var(--navy); padding:14px 32px; border-radius:10px; font-size:15px; font-weight:700; text-decoration:none; transition:all 0.2s; display:inline-block; }
+    .btn-primary-hero:hover { background:#B8860B; transform:translateY(-2px); }
+    .btn-secondary-hero { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2); color:#fff; padding:14px 32px; border-radius:10px; font-size:15px; font-weight:500; text-decoration:none; transition:all 0.2s; display:inline-block; }
+    .btn-secondary-hero:hover { background:rgba(255,255,255,0.14); }
+
+    /* Hero visual */
+    .hero-visual { position:relative; }
+    .hero-card-main {
+      background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1);
+      border-radius:20px; padding:24px; backdrop-filter:blur(10px);
+    }
+    .hero-card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
+    .hch-left { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:#fff; }
+    .hch-badge { background:rgba(5,150,105,0.2); color:#6EE7B7; font-size:11px; padding:4px 10px; border-radius:20px; font-weight:500; }
+    .stat-row-hero { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:16px; }
+    .stat-hero { background:rgba(255,255,255,0.05); border-radius:12px; padding:14px; text-align:center; border:1px solid rgba(255,255,255,0.08); }
+    .stat-hero-val { font-family:'Syne',sans-serif; font-size:24px; font-weight:700; }
+    .stat-hero-label { font-size:10px; color:rgba(255,255,255,0.5); margin-top:3px; }
+    .mini-card { background:rgba(200,150,12,0.12); border:1px solid rgba(200,150,12,0.25); border-radius:12px; padding:12px 16px; display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+    .mini-card-icon { font-size:20px; }
+    .mini-card-text { font-size:13px; color:rgba(255,255,255,0.8); }
+    .mini-card-text b { color:#fff; }
+
+    /* Floating badges */
+    .float-badge {
+      position:absolute; background:#fff; border-radius:12px; padding:10px 14px;
+      display:flex; align-items:center; gap:8px; box-shadow:0 8px 24px rgba(0,0,0,0.3);
+      font-size:12px; font-weight:600; color:var(--dark); animation:float 3s ease-in-out infinite;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .float-badge.fb1 { top:-20px; right:20px; animation-delay:0s; }
+    .float-badge.fb2 { bottom:40px; left:-30px; animation-delay:1.5s; }
+
+    /* ── STATS BAR ── */
+    .stats-bar { background:var(--gold); padding:20px 60px; }
+    .stats-bar-inner { max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center; }
+    .stat-bar-val { font-family:'Syne',sans-serif; font-size:28px; font-weight:800; color:var(--navy); }
+    .stat-bar-label { font-size:13px; color:rgba(13,27,62,0.7); font-weight:500; margin-top:2px; }
+
+    /* ── SECTION COMMON ── */
+    section { padding:80px 60px; }
+    .section-inner { max-width:1200px; margin:0 auto; }
+    .section-tag { display:inline-block; background:rgba(10,112,117,0.1); color:var(--teal); font-size:12px; font-weight:600; letter-spacing:1px; padding:5px 14px; border-radius:20px; margin-bottom:16px; text-transform:uppercase; }
+    .section-title { font-family:'Syne',sans-serif; font-size:40px; font-weight:800; color:var(--navy); margin-bottom:14px; line-height:1.15; }
+    .section-title span { color:var(--gold); }
+    .section-sub { font-size:17px; color:var(--gray); max-width:540px; line-height:1.7; margin-bottom:48px; }
+
+    /* ── PROBLEM SECTION ── */
+    .problem { background:var(--navy); }
+    .problem .section-title { color:#fff; }
+    .problem .section-sub { color:rgba(255,255,255,0.6); }
+    .problem .section-tag { background:rgba(200,150,12,0.15); color:var(--gold); }
+    .problem-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; }
+    .problem-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:24px; transition:all 0.3s; }
+    .problem-card:hover { background:rgba(255,255,255,0.08); border-color:rgba(200,150,12,0.3); transform:translateY(-3px); }
+    .problem-icon { font-size:28px; margin-bottom:14px; }
+    .problem-title { font-family:'Syne',sans-serif; font-size:17px; font-weight:700; color:#fff; margin-bottom:8px; }
+    .problem-desc { font-size:14px; color:rgba(255,255,255,0.55); line-height:1.65; }
+
+    /* ── FEATURES SECTION ── */
+    .features { background:var(--off); }
+    .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .feature-card { background:#fff; border-radius:16px; padding:28px; border:1px solid var(--border); transition:all 0.3s; position:relative; overflow:hidden; }
+    .feature-card::before { content:''; position:absolute; top:0; left:0; right:0; height:4px; background:var(--navy); transition:height 0.3s; }
+    .feature-card:hover::before { height:6px; background:var(--gold); }
+    .feature-card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(13,27,62,0.1); }
+    .feat-icon { width:48px; height:48px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; margin-bottom:16px; }
+    .feat-title { font-family:'Syne',sans-serif; font-size:17px; font-weight:700; color:var(--navy); margin-bottom:8px; }
+    .feat-desc { font-size:14px; color:var(--gray); line-height:1.65; }
+    .feat-tag { display:inline-block; margin-top:14px; font-size:11px; font-weight:600; padding:4px 10px; border-radius:20px; }
+
+    /* ── UNIQUE FEATURES ── */
+    .unique { background:#fff; }
+    .unique-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .unique-card { border-radius:14px; padding:22px; display:flex; gap:16px; align-items:flex-start; border:1px solid var(--border); transition:all 0.25s; }
+    .unique-card:hover { border-color:var(--navy); box-shadow:0 6px 20px rgba(13,27,62,0.08); transform:translateY(-2px); }
+    .unique-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+    .unique-title { font-family:'Syne',sans-serif; font-size:15px; font-weight:700; color:var(--navy); margin-bottom:5px; }
+    .unique-desc { font-size:13px; color:var(--gray); line-height:1.6; }
+    .unique-new { display:inline-block; background:#FEE2E2; color:#991B1B; font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; margin-left:8px; }
+
+    /* ── HOW IT WORKS ── */
+    .how { background:var(--off); }
+    .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative; }
+    .steps::before { content:''; position:absolute; top:36px; left:12%; right:12%; height:2px; background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 8px,transparent 8px,transparent 16px); z-index:0; }
+    .step { text-align:center; position:relative; z-index:1; padding:0 16px; }
+    .step-num { width:72px; height:72px; border-radius:50%; background:var(--navy); display:flex; align-items:center; justify-content:center; margin:0 auto 20px; font-family:'Syne',sans-serif; font-size:24px; font-weight:800; color:var(--gold); border:4px solid var(--gold); }
+    .step-title { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; color:var(--navy); margin-bottom:8px; }
+    .step-desc { font-size:13px; color:var(--gray); line-height:1.6; }
+
+    /* ── COMPARISON ── */
+    .compare { background:var(--navy); }
+    .compare .section-title { color:#fff; }
+    .compare .section-sub { color:rgba(255,255,255,0.6); }
+    .compare .section-tag { background:rgba(200,150,12,0.15); color:var(--gold); }
+    .compare-table { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); border-radius:16px; overflow:hidden; }
+    .compare-table table { width:100%; border-collapse:collapse; font-size:14px; }
+    .compare-table th { padding:16px 20px; text-align:center; font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:#fff; background:rgba(255,255,255,0.06); }
+    .compare-table th:first-child { text-align:left; }
+    .compare-table td { padding:14px 20px; border-top:1px solid rgba(255,255,255,0.06); color:rgba(255,255,255,0.75); text-align:center; }
+    .compare-table td:first-child { text-align:left; font-weight:500; color:rgba(255,255,255,0.85); }
+    .compare-table tr:hover td { background:rgba(255,255,255,0.03); }
+    .check-yes { color:#6EE7B7; font-size:18px; font-weight:700; }
+    .check-no { color:rgba(255,255,255,0.25); font-size:18px; }
+    .et-col { background:rgba(200,150,12,0.1); color:var(--gold) !important; font-size:18px; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background:#fff; }
+    .test-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .test-card { background:var(--off); border-radius:16px; padding:28px; border:1px solid var(--border); }
+    .test-stars { color:var(--gold); font-size:16px; margin-bottom:14px; }
+    .test-text { font-size:15px; color:var(--dark); line-height:1.7; margin-bottom:18px; font-style:italic; }
+    .test-author { display:flex; align-items:center; gap:12px; }
+    .test-avatar { width:40px; height:40px; border-radius:50%; background:var(--navy); display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-size:14px; font-weight:700; color:var(--gold); }
+    .test-name { font-size:14px; font-weight:600; color:var(--dark); }
+    .test-role { font-size:12px; color:var(--gray); }
+
+    /* ── CTA SECTION ── */
+    .cta-section { background:linear-gradient(135deg,var(--navy) 0%,#0A3060 50%,var(--navy) 100%); padding:80px 60px; text-align:center; position:relative; overflow:hidden; }
+    .cta-section::before { content:''; position:absolute; top:-50%; left:-50%; width:200%; height:200%; background:radial-gradient(circle at 50% 50%, rgba(200,150,12,0.05) 0%, transparent 60%); }
+    .cta-inner { max-width:700px; margin:0 auto; position:relative; z-index:2; }
+    .cta-title { font-family:'Syne',sans-serif; font-size:46px; font-weight:800; color:#fff; margin-bottom:16px; line-height:1.15; }
+    .cta-title span { color:var(--gold); }
+    .cta-sub { font-size:17px; color:rgba(255,255,255,0.65); margin-bottom:36px; line-height:1.7; }
+    .cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+    .cta-btn-primary { background:var(--gold); color:var(--navy); padding:16px 40px; border-radius:10px; font-size:16px; font-weight:700; text-decoration:none; transition:all 0.2s; display:inline-block; }
+    .cta-btn-primary:hover { background:#B8860B; transform:translateY(-2px); }
+    .cta-btn-secondary { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.25); color:#fff; padding:16px 40px; border-radius:10px; font-size:16px; font-weight:500; text-decoration:none; transition:all 0.2s; display:inline-block; }
+    .cta-btn-secondary:hover { background:rgba(255,255,255,0.18); }
+
+    /* ── FOOTER ── */
+    footer { background:#080F22; padding:48px 60px 24px; }
+    .footer-inner { max-width:1200px; margin:0 auto; }
+    .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+    .footer-logo { font-family:'Syne',sans-serif; font-size:24px; font-weight:800; color:#fff; margin-bottom:12px; }
+    .footer-logo span { color:var(--gold); }
+    .footer-desc { font-size:14px; color:rgba(255,255,255,0.45); line-height:1.7; max-width:280px; }
+    .footer-col-title { font-family:'Syne',sans-serif; font-size:13px; font-weight:700; color:rgba(255,255,255,0.6); letter-spacing:1px; text-transform:uppercase; margin-bottom:16px; }
+    .footer-link { display:block; font-size:14px; color:rgba(255,255,255,0.45); text-decoration:none; margin-bottom:10px; transition:color 0.2s; }
+    .footer-link:hover { color:var(--gold); }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,0.08); padding-top:24px; display:flex; justify-content:space-between; align-items:center; }
+    .footer-copy { font-size:13px; color:rgba(255,255,255,0.3); }
+    .footer-tagline { font-family:'Syne',sans-serif; font-size:13px; color:var(--gold); font-weight:600; }
+
+    /* ── ANIMATIONS ── */
+    .fade-up { opacity:0; transform:translateY(30px); transition:opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity:1; transform:translateY(0); }
+    .delay-1 { transition-delay:0.1s; }
+    .delay-2 { transition-delay:0.2s; }
+    .delay-3 { transition-delay:0.3s; }
+    .delay-4 { transition-delay:0.4s; }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:768px) {
+      nav { padding:14px 20px; }
+      .nav-links { display:none; }
+      .hero { padding:100px 20px 60px; }
+      .hero-grid { grid-template-columns:1fr; }
+      .hero h1 { font-size:36px; }
+      .hero-visual { display:none; }
+      section { padding:60px 20px; }
+      .stats-bar { padding:20px; }
+      .stats-bar-inner { grid-template-columns:repeat(2,1fr); }
+      .features-grid { grid-template-columns:1fr; }
+      .steps { grid-template-columns:repeat(2,1fr); }
+      .steps::before { display:none; }
+      .test-grid { grid-template-columns:1fr; }
+      .unique-grid { grid-template-columns:1fr; }
+      .problem-grid { grid-template-columns:1fr; }
+      .footer-top { grid-template-columns:1fr 1fr; }
+      .section-title { font-size:28px; }
+      .cta-title { font-size:30px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <a href="#" class="nav-logo">Edu<span>Track</span></a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#unique">Why EduTrack</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#compare">Compare</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get Free Demo</a>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span class="hero-badge-text">Niral Thiruvizha 2025–26 · Team Nexus</span>
+      </div>
+      <h1>One Platform.<br/>Every Academic<br/><span>Operation.</span></h1>
+      <p>EduTrack centralizes attendance, assignments, OD requests, fees, certificates, and AI course recommendations into one role-based platform — built specifically for Tamil Nadu colleges.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn-primary-hero">Get Free Demo →</a>
+        <a href="#features" class="btn-secondary-hero">See Features</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="float-badge fb1">✅ OD Approved — Auto Present Marked!</div>
+      <div class="hero-card-main">
+        <div class="hero-card-header">
+          <div class="hch-left">Student Dashboard</div>
+          <span class="hch-badge">● Live</span>
+        </div>
+        <div class="stat-row-hero">
+          <div class="stat-hero"><div class="stat-hero-val" style="color:#6EE7B7">78%</div><div class="stat-hero-label">Attendance</div></div>
+          <div class="stat-hero"><div class="stat-hero-val" style="color:#C8960C">3</div><div class="stat-hero-label">Pending</div></div>
+          <div class="stat-hero"><div class="stat-hero-val" style="color:#A78BFA">4</div><div class="stat-hero-label">Certificates</div></div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon">🏥</div>
+          <div class="mini-card-text"><b>OD Request</b> for Niral Thiruvizha — Pending approval</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon">🤖</div>
+          <div class="mini-card-text"><b>AI recommends:</b> Full Stack Dev on Coursera — 95% job match!</div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-card-icon">💼</div>
+          <div class="mini-card-text"><b>Placement Training</b> starts Apr 21 — Faculty notified!</div>
+        </div>
+      </div>
+      <div class="float-badge fb2">🏆 Rank #4 in Common Test!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS BAR ── -->
+<div class="stats-bar">
+  <div class="stats-bar-inner">
+    <div><div class="stat-bar-val">1,000+</div><div class="stat-bar-label">Target Colleges in Tamil Nadu</div></div>
+    <div><div class="stat-bar-val">8</div><div class="stat-bar-label">Core Modules Built</div></div>
+    <div><div class="stat-bar-val">70%+</div><div class="stat-bar-label">Unique vs Moodle & Google Classroom</div></div>
+    <div><div class="stat-bar-val">₹5Cr</div><div class="stat-bar-label">Addressable Market (Tamil Nadu)</div></div>
+  </div>
+</div>
+
+<!-- ── PROBLEM SECTION ── -->
+<section class="problem" id="problem">
+  <div class="section-inner">
+    <div class="section-tag fade-up">The Problem</div>
+    <h2 class="section-title fade-up delay-1">Every college student<br/>knows this <span>frustration.</span></h2>
+    <p class="section-sub fade-up delay-2">Attendance on one app. Assignments on WhatsApp. Hall ticket on another website. Certificate lost in an old group message.</p>
+    <div class="problem-grid">
+      <div class="problem-card fade-up delay-1">
+        <div class="problem-icon">📋</div>
+        <div class="problem-title">Fragmented Platforms</div>
+        <div class="problem-desc">Students and faculty use 4–5 separate tools for attendance, assignments, tests, and certificates — no single unified system exists.</div>
+      </div>
+      <div class="problem-card fade-up delay-2">
+        <div class="problem-icon">📉</div>
+        <div class="problem-title">Data Inconsistencies</div>
+        <div class="problem-desc">No single source of truth leads to data duplication, errors and inaccurate academic records across systems.</div>
+      </div>
+      <div class="problem-card fade-up delay-3">
+        <div class="problem-icon">⚙️</div>
+        <div class="problem-title">High Admin Workload</div>
+        <div class="problem-desc">Faculty spend 30% of their time on manual coordination — attendance registers, paper assignments, manual mark entry.</div>
+      </div>
+      <div class="problem-card fade-up delay-4">
+        <div class="problem-icon">😔</div>
+        <div class="problem-title">Zero Student Visibility</div>
+        <div class="problem-desc">Students have no real-time view of attendance %, marks, OD status, or certificate progress in one place.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES SECTION ── -->
+<section class="features" id="features">
+  <div class="section-inner">
+    <div class="section-tag fade-up">Core Features</div>
+    <h2 class="section-title fade-up delay-1">Everything in<br/><span>one platform.</span></h2>
+    <p class="section-sub fade-up delay-2">Nine powerful modules designed for students, faculty, and administrators — all connected, all real-time.</p>
+    <div class="features-grid">
+      <div class="feature-card fade-up delay-1">
+        <div class="feat-icon" style="background:#EEF2FF">🔐</div>
+        <div class="feat-title">Role-Based Login</div>
+        <div class="feat-desc">Single login for Students, Faculty, and Admin. Each role sees a personalised dashboard with only relevant features.</div>
+        <span class="feat-tag" style="background:#EEF2FF;color:#3730A3">For Everyone</span>
+      </div>
+      <div class="feature-card fade-up delay-2">
+        <div class="feat-icon" style="background:#ECFDF5">📋</div>
+        <div class="feat-title">Attendance + OD System</div>
+        <div class="feat-desc">Faculty mark attendance digitally. Students submit OD letters — faculty approve — attendance auto-marked Present. No manual process.</div>
+        <span class="feat-tag" style="background:#ECFDF5;color:#065F46">Unique Feature</span>
+      </div>
+      <div class="feature-card fade-up delay-3">
+        <div class="feat-icon" style="background:#FEF3C7">📝</div>
+        <div class="feat-title">Assignments & Tests</div>
+        <div class="feat-desc">Submit assignments with file upload. Take online MCQ tests with countdown timer and anti-cheat tab detection.</div>
+        <span class="feat-tag" style="background:#FEF3C7;color:#92400E">Anti-Cheat</span>
+      </div>
+      <div class="feature-card fade-up delay-1">
+        <div class="feat-icon" style="background:#EDE9FE">📜</div>
+        <div class="feat-title">Auto PDF Certificates</div>
+        <div class="feat-desc">Complete a course → Certificate auto-generated as PDF with digital signature and QR code verification. Instant download.</div>
+        <span class="feat-tag" style="background:#EDE9FE;color:#5B21B6">Auto-Generate</span>
+      </div>
+      <div class="feature-card fade-up delay-2">
+        <div class="feat-icon" style="background:#FEE2E2">💰</div>
+        <div class="feat-title">Fees + Hall Ticket</div>
+        <div class="feat-desc">Pay fees online → Hall ticket automatically generated. Unpaid fees = hall ticket blocked. First LMS to integrate this!</div>
+        <span class="feat-tag" style="background:#FEE2E2;color:#991B1B">First in India</span>
+      </div>
+      <div class="feature-card fade-up delay-3">
+        <div class="feat-icon" style="background:#ECFDF5">🤖</div>
+        <div class="feat-title">AI Course Recommender</div>
+        <div class="feat-desc">AI analyzes your marks and interests → Recommends best courses from Coursera, NPTEL, Udemy with job match percentage.</div>
+        <span class="feat-tag" style="background:#ECFDF5;color:#065F46">AI Powered</span>
+      </div>
+      <div class="feature-card fade-up delay-1">
+        <div class="feat-icon" style="background:#F0F9FF">🚌</div>
+        <div class="feat-title">Bus & Transport Module</div>
+        <div class="feat-desc">All college bus routes, timings, fees, and digital bus pass — all in one place. No LMS in India has this feature.</div>
+        <span class="feat-tag" style="background:#F0F9FF;color:#0369A1">100% Unique</span>
+      </div>
+      <div class="feature-card fade-up delay-2">
+        <div class="feat-icon" style="background:#FDF4FF">🏆</div>
+        <div class="feat-title">Common Test + Leaderboard</div>
+        <div class="feat-desc">One test for ALL departments. Top 3 students displayed with photo, name, year, department and marks. Real competition!</div>
+        <span class="feat-tag" style="background:#FDF4FF;color:#7E22CE">Cross-Dept</span>
+      </div>
+      <div class="feature-card fade-up delay-3">
+        <div class="feat-icon" style="background:#FFF7ED">💼</div>
+        <div class="feat-title">Placement Training Alerts</div>
+        <div class="feat-desc">Training scheduled → Faculty notified weeks before → Classes auto-cancelled → Students auto-marked Present during training.</div>
+        <span class="feat-tag" style="background:#FFF7ED;color:#C2410C">Auto-Notify</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── UNIQUE FEATURES ── -->
+<section class="unique" id="unique">
+  <div class="section-inner">
+    <div class="section-tag fade-up">Innovation</div>
+    <h2 class="section-title fade-up delay-1">Features no other<br/>LMS in India <span>has.</span></h2>
+    <p class="section-sub fade-up delay-2">We didn't copy Moodle. We built what Tamil Nadu colleges actually need — from OD letters to bus passes.</p>
+    <div class="unique-grid">
+      <div class="unique-card fade-up delay-1">
+        <div class="unique-icon" style="background:#FEF3C7">🏥</div>
+        <div>
+          <div class="unique-title">Digital OD Management <span class="unique-new">NEW</span></div>
+          <div class="unique-desc">Students upload OD letter digitally → Faculty approve with one click → Attendance automatically marked Present for selected subjects. Zero manual process.</div>
+        </div>
+      </div>
+      <div class="unique-card fade-up delay-2">
+        <div class="unique-icon" style="background:#ECFDF5">🤖</div>
+        <div>
+          <div class="unique-title">AI Career Recommender <span class="unique-new">NEW</span></div>
+          <div class="unique-desc">AI analyzes your marks, subjects, and interests → Suggests Coursera, NPTEL, Udemy, edX courses → Shows job match percentage for each career path.</div>
+        </div>
+      </div>
+      <div class="unique-card fade-up delay-3">
+        <div class="unique-icon" style="background:#FEE2E2">🔒</div>
+        <div>
+          <div class="unique-title">Anti-Cheat Test System <span class="unique-new">NEW</span></div>
+          <div class="unique-desc">Tab switching detected automatically during online tests. 3 violations = test auto-submitted. Proxy cheating completely prevented.</div>
+        </div>
+      </div>
+      <div class="unique-card fade-up delay-1">
+        <div class="unique-icon" style="background:#F0F9FF">🚌</div>
+        <div>
+          <div class="unique-title">Bus & Transport Module <span class="unique-new">NEW</span></div>
+          <div class="unique-desc">Complete bus route management — routes, timings, fees, seat availability, and digital bus pass. First LMS in India to include transport management.</div>
+        </div>
+      </div>
+      <div class="unique-card fade-up delay-2">
+        <div class="unique-icon" style="background:#EDE9FE">💬</div>
+        <div>
+          <div class="unique-title">Student-Faculty Chat <span class="unique-new">NEW</span></div>
+          <div class="unique-desc">One-to-one subject-based chat between students and faculty. Ask doubts, get explanations — all within the platform. No WhatsApp needed.</div>
+        </div>
+      </div>
+      <div class="unique-card fade-up delay-3">
+        <div class="unique-icon" style="background:#FFF7ED">💼</div>
+        <div>
+          <div class="unique-title">Placement Training System <span class="unique-new">NEW</span></div>
+          <div class="unique-desc">Training schedule auto-notifies faculty. Classes auto-cancelled. Students auto-marked Present. LinkedIn and GitHub profiles linked to student accounts.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="how" id="how">
+  <div class="section-inner">
+    <div class="section-tag fade-up">How it works</div>
+    <h2 class="section-title fade-up delay-1">Up and running<br/>in <span>4 simple steps.</span></h2>
+    <p class="section-sub fade-up delay-2">No complex setup. No installation. Just a browser and your college ID.</p>
+    <div class="steps">
+      <div class="step fade-up delay-1">
+        <div class="step-num">1</div>
+        <div class="step-title">College Onboarding</div>
+        <div class="step-desc">College subscribes to EduTrack. Admin sets up departments, subjects, and faculty accounts.</div>
+      </div>
+      <div class="step fade-up delay-2">
+        <div class="step-num">2</div>
+        <div class="step-title">User Login</div>
+        <div class="step-desc">Students and faculty log in with their college ID. Role-based dashboard loads automatically.</div>
+      </div>
+      <div class="step fade-up delay-3">
+        <div class="step-num">3</div>
+        <div class="step-title">Daily Academic Use</div>
+        <div class="step-desc">Mark attendance, submit assignments, take tests, apply for OD — all from one dashboard.</div>
+      </div>
+      <div class="step fade-up delay-4">
+        <div class="step-num">4</div>
+        <div class="step-title">Track & Grow</div>
+        <div class="step-desc">Download certificates, get AI course recommendations, and monitor placement readiness.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMPARISON TABLE ── -->
+<section class="compare" id="compare">
+  <div class="section-inner">
+    <div class="section-tag fade-up">Comparison</div>
+    <h2 class="section-title fade-up delay-1">EduTrack vs <span>Competitors</span></h2>
+    <p class="section-sub fade-up delay-2">70%+ unique features that Moodle and Google Classroom don't have.</p>
+    <div class="compare-table fade-up delay-3">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Moodle</th>
+            <th>Google Classroom</th>
+            <th style="color:var(--gold)">EduTrack ✦</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Attendance tracking</td><td class="check-yes">✓</td><td class="check-no">✗</td><td class="et-col">✓</td></tr>
+          <tr><td>Online assignments</td><td class="check-yes">✓</td><td class="check-yes">✓</td><td class="et-col">✓</td></tr>
+          <tr><td>Digital OD management</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="et-col">✓</td></tr>
+          <tr><td>Leave request with reason</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="et-col">✓</td></tr>
+          <tr><td>Bus & transport module</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="et-col">✓</td></tr>
+          <tr><td>AI course recommender</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="et-col">✓</td></tr>
+          <tr><td>Anti-cheat tab detection</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="et-col">✓</td></tr>
+          <tr><td>Common test — all depts</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="et-col">✓</td></tr>
+          <tr><td>Fees + Hall ticket</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="et-col">✓</td></tr>
+          <tr><td>Auto PDF certificate + QR</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="et-col">✓</td></tr>
+          <tr><td>Placement training alerts</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="et-col">✓</td></tr>
+          <tr><td>Student-faculty chat</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="et-col">✓</td></tr>
+          <tr><td>Built for Tamil Nadu colleges</td><td class="check-no">✗</td><td class="check-no">✗</td><td class="et-col">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials" id="testimonials">
+  <div class="section-inner">
+    <div class="section-tag fade-up">Validation</div>
+    <h2 class="section-title fade-up delay-1">What students<br/><span>are saying.</span></h2>
+    <p class="section-sub fade-up delay-2">Validated with 8 students at Velalar College — 7 out of 8 confirmed the problem is urgent and would use EduTrack.</p>
+    <div class="test-grid">
+      <div class="test-card fade-up delay-1">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"I have to check 4 different apps every morning — one for attendance, one for assignments, WhatsApp for marks, and email for certificates. EduTrack solves exactly this!"</div>
+        <div class="test-author">
+          <div class="test-avatar">AK</div>
+          <div><div class="test-name">Akil B</div><div class="test-role">3rd Year CSE · Velalar College</div></div>
+        </div>
+      </div>
+      <div class="test-card fade-up delay-2">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"The OD system is brilliant! Right now I have to physically get OD letters signed by 5 different people. Digital approval would save so much time and stress."</div>
+        <div class="test-author">
+          <div class="test-avatar">EG</div>
+          <div><div class="test-name">Elakkiya G</div><div class="test-role">3rd Year CSE · Velalar College</div></div>
+        </div>
+      </div>
+      <div class="test-card fade-up delay-3">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-text">"My certificate from a workshop last year is somewhere in an old WhatsApp group. The idea of having all certificates in one downloadable place is exactly what we need."</div>
+        <div class="test-author">
+          <div class="test-avatar">DR</div>
+          <div><div class="test-name">Devanand R</div><div class="test-role">3rd Year CSE · Velalar College</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <h2 class="cta-title fade-up">Ready to transform<br/>your <span>college?</span></h2>
+    <p class="cta-sub fade-up delay-1">Join the future of academic management. Request a free demo for your college today — no credit card, no installation required.</p>
+    <div class="cta-btns fade-up delay-2">
+      <a href="mailto:kaviyashree@velalar.edu.in" class="cta-btn-primary">Request Free Demo →</a>
+      <a href="tel:+919876543210" class="cta-btn-secondary">📞 Call Us</a>
+    </div>
+    <p style="margin-top:24px;font-size:13px;color:rgba(255,255,255,0.4)">
+      Team Nexus · Velalar College of Engineering & Technology, Erode<br/>
+      Niran Thiruvizha 2025–26 · NMNT ID: NMNTSTD73290822
+    </p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Edu<span>Track</span></div>
+        <div class="footer-desc">A centralized academic management and certification system built for Tamil Nadu engineering colleges. Track. Learn. Achieve.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <a href="#features" class="footer-link">Features</a>
+        <a href="#unique" class="footer-link">Why EduTrack</a>
+        <a href="#how" class="footer-link">How it works</a>
+        <a href="#compare" class="footer-link">Compare</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Team</div>
+        <a href="#" class="footer-link">Kaviya Shree</a>
+        <a href="#" class="footer-link">Elakkiya G</a>
+        <a href="#" class="footer-link">Akil B</a>
+        <a href="#" class="footer-link">Devanand R</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <a href="mailto:kaviyashree@velalar.edu.in" class="footer-link">Email Us</a>
+        <a href="#contact" class="footer-link">Request Demo</a>
+        <a href="#" class="footer-link">LinkedIn</a>
+        <a href="#" class="footer-link">GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 EduTrack · Team Nexus · Velalar College, Erode</div>
+      <div class="footer-tagline">Track. Learn. Achieve. ✦</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav background on scroll
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 50
+      ? 'rgba(13,27,62,0.98)'
+      : 'rgba(13,27,62,0.95)';
+  });
+</script>
+</body>
+</html>
